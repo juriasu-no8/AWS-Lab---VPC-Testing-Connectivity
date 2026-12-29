@@ -5,8 +5,18 @@
 **Project Link:** [View Project](http://learn.nextwork.org/projects/aws-networks-connectivity)
 
 **Author:** Julius Jaramillo  
-**Email:** jhulz.727@gmail.com
+**Email:** juliusjaramillo08@gmail.com
 
+---
+# Executive Summary
+
+When systems stop communicating, the fault could be in any of several network controls, and guessing at a fix can cause delays or weaken security. This training project tested connections within a private cloud network in Amazon Web Services (AWS), then found and fixed the settings that were blocking them.
+
+I tested three connections: from my computer to a public server, from that server to a private one, and from the public server to the internet. The first two failed. The public server's firewall had no rule allowing remote login, and the private server was blocked by two separate controls. After I corrected the rules, all three connections worked.
+
+For a live system, I would restrict remote login to approved sources, because the rule used in this lab allowed login attempts from any internet address.
+
+Tools: AWS VPC, EC2, EC2 Instance Connect, security groups, network ACLs, ping, curl
 ---
 
 ## Testing VPC Connectivity
@@ -96,5 +106,11 @@ The successful curl command I ran was curl https://learn.nextwork.org/projects/a
 ![Image](http://learn.nextwork.org/amused_brown_quiet_lemon/uploads/aws-networks-connectivity_8ee57662)
 
 ---
+# Conclusion
 
+This project showed me that more than one control can block the same connection. My routes were correct, but traffic to the private server was stopped by both the network ACL and the security group. Fixing only one would have left the connection failing, which could easily have led me to think that the fix was wrong.
+
+I also learned to choose a test that matches the question. Ping showed that one server could reach another, while curl showed that a server could retrieve real web content. A connection can pass one test and fail the other.
+
+My next step would be to remove the open remote login rule and use AWS Systems Manager Session Manager, which doesn't need any inbound ports. I would also use VPC Flow Logs to identify blocked traffic from evidence instead of checking each rule by hand.
 ---
