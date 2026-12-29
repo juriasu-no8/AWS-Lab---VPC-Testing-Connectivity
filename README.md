@@ -111,6 +111,7 @@ The successful curl command I ran was curl https://learn.nextwork.org/projects/a
 This project showed me that more than one control can block the same connection. My routes were correct, but traffic to the private server was stopped by both the network ACL and the security group. Fixing only one would have left the connection failing, which could easily have led me to think that the fix was wrong.
 
 I also learned to choose a test that matches the question. Ping showed that one server could reach another, while curl showed that a server could retrieve real web content. A connection can pass one test and fail the other.
+---
 
 My next step would be to remove the open remote login rule and use AWS Systems Manager Session Manager, which doesn't need any inbound ports. I would also use VPC Flow Logs to identify blocked traffic from evidence instead of checking each rule by hand.
 ---
